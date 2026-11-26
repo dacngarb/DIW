@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>03-10 etiquetas HTML svg animaciones</h1>
+    <h2>Ejercicio 1. Crea cada uno de los ejemplos que aparecen en la practica.</h2>
+    <h3>animate</h3>
+    <svg width="300" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">
+        <rect width="10" height="10" fill="red">
+            <animate attributeName="rx" values="0;5;0" dur="10s" repeatCount="indefinite" />
+            <animate attributeName="width" values="10;5;10" dur="4s" repeatCount="indefinite" />
+            <animate attributeName="height" values="10;5;10" dur="5s" repeatCount="indefinite" />
+        </rect>
+    </svg>
+    
+    <svg  width="300" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="100" height="100">
+            <animate attributeType="XML" attributeName="y" from="0" to="50" dur="1s" repeatCount="indefinite" />
+        </rect>
+    </svg>
+
+    <h3>animateMotion</h3>
+    <svg width="300" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="lightgrey" d="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        <circle r="5" fill="red">
+            <animateMotion dur="10s" repeatCount="indefinite" path="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        </circle>
+    </svg>
+    <svg width="300" viewBox="-3 -100 216 150" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="lightgrey" d="M 0 0 C 53 -89 98 -101 210 -44z" />
+        <circle r="5" fill="red">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M 0 0 C 53 -89 98 -101 210 -44z" />
+        </circle>
+    </svg>
+    <h3>Rectangulo con Animación</h3>
+    <svg width="120" height="120" viewBox="0 0 120 120" version="1.1" xmlns="http://www.w3.org/2000/svg" width="200"
+        height="200">
+        <rect x="10" y="10" width="100" height="100">
+            <animate attributeType="XML" attributeName="x" from="-100" to="120" Begin ="2s"begin="click" dur="1s"
+                repeatCount="indefinite" />
+        </rect>
+    </svg>
+
+    <h3>Path con Animación y enlace</h3>
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+        <path fill="none" stroke="lightgrey" d="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        <a href="https://developer.mozilla.org/docs/Web/SVG/Element/circle">
+            <circle r="5" fill="red">
+                <animateMotion dur="10s" repeatCount="indefinite"
+                    path="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+            </circle>
+        </a>
+    </svg>
+
+    <h3>animateTransform</h3>
+    <svg width="300" width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="60,30 90,90 30,90">
+            <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 60 70" to="360 60 70"
+                dur="10s" repeatCount="indefinite" />
+        </polygon>
+    </svg>
+
+    <svg width="300" viewBox="-3 -100 216 150" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="lightgrey" d="M 0 0 C 53 -89 98 -101 210 -44z" />
+        <circle r="5" fill="red">
+            <animateMotion dur="4s" repeatCount="indefinite" path="M 0 0 C 53 -89 98 -101 210 -44z" />
+            <animateTransform attributeName="transform" attributeType="XML" type="scale"values="1 1; 3 3; 1 1"
+                dur="5s" repeatCount="indefinite" />
+            <animate attributeName="fill" values="red;blue;green;yellow" dur="5s" repeatCount="indefinite" />
+        </circle>
+    </svg>
+
+    <h2>Ejercicio 2. Crea la figura de la izquierda (hecha en la practica anterior) y 
+        Modifica lo para que se muevan unos a izquierda y otros a derecha</h2>
+    <svg viewBox="-100 -100 -110 210" xmlns="http://www.w3.org/2000/svg"
+     width="400" height="200">
+        <rect x="10" y="10" width="100" height="100" fill="blue" stroke-width="5">
+            <animate attributeType="XML" attributeName="y" from="0" to="100" dur="2s" repeatCount="indefinite" />
+        </rect>
+        
+        <polygon points="10,200 50,140 80,200 "  fill="orange" stroke-width="">
+            <animate  attributeName="points" from="10,200 50,140 80,200" to="410,200 450,140 480,200" dur="2s" repeatCount="indefinite" />
+        </polygon>
+        <circle cx="200" cy="150" r="50"  fill="red" stroke-width="10">
+            <animate attributeName="cx" from="200" to="-50" dur="5s" repeatCount="indefinite" />
+        </circle>
+    </svg>
+
+    <h2>Ejercicio 3. Crea la figura de la izquierda (hecha en la practica anterior) y 
+        Modifica lo para que Cambien de color</h2>
+    <svg viewBox="-100 -100 -110 210" xmlns="http://www.w3.org/2000/svg"
+     width="400" height="200">
+        <rect x="10" y="10" width="100" height="100" fill="blue" stroke-width="5">
+            <animate attributeType="XML" attributeName="fill" values="green;yellow" dur="5s" repeatCount="indefinite" />
+        </rect>
+        
+        <polygon points="10,200 50,140 80,200 "  fill="orange" stroke-width="">
+            <animate  attributeName="fill" values="blue;gold" dur="5s" repeatCount="indefinite" />
+        </polygon>
+        <circle cx="200" cy="150" r="50"  fill="red" stroke-width="10">
+            <animate attributeName="fill" values="red;blue" dur="5s" repeatCount="indefinite" />
+        </circle>
+    </svg>
+
+    <h2>Ejercicio 4. usa el ejemplo de animateMotion para crear un path que lo sigan varias</h2>
+    <svg  width="300" viewBox="-3 -100 216 150" xmlns="http://www.w3.org/2000/svg">
+        <path fill="none" stroke="lightgrey" d="M 0 0 C 53 -89 98 -101 210 -44z" />
+        <circle r="5" fill="red">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M 0 0 C 53 -89 98 -101 210 -44z" />
+        </circle>
+        <rect x="5" y="-5" width="10" height="10" fill="blue" stroke-width="5">
+            <animateMotion dur="2s" repeatCount="indefinite" path="M 0 0 C 53 -89 98 -101 210 -44z"  begin="2s"/>
+        </rect>
+    </svg>
+    <h2>Ejercicio 5. Modifica el siguiente ejemplo para que se muevan a la izquierda todas las letras ( )</h2>
+    <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .small {
+            font: italic 13px sans-serif;
+        }
+
+        .heavy {
+            font: bold 30px sans-serif;
+        }
+
+        .Rrrrr {
+            font: italic 40px serif;
+            fill: red;
+        }
+    </style>
+
+    <text x="20" y="35" class="small">
+        <animate attributeName="x" from="20" to="120"  dur="3s"
+                repeatCount="indefinite" />
+        El </text>
+    <text x="40" y="35" class="heavy">
+        <animate attributeName="x" from="40" to="-120"  dur="3s"
+                repeatCount="indefinite" />IES Playamar</text>
+    <text x="55" y="55" class="small">
+        <animate attributeName="y" from="55" to="120"  dur="3s"
+                repeatCount="indefinite" />es</text>
+    <text x="65" y="55" class="Rrrrr">
+        <animate attributeName="y" from="55" to="00"  dur="3s"
+                repeatCount="indefinite" />Genial!</text>
+    </svg>
+
+    <h2>Ejercicio 6. Modifica el anterior ejemplo para que giren sobre un mismo punto</h2>
+    <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .small {
+            font: italic 13px sans-serif;
+        }
+
+        .heavy {
+            font: bold 30px sans-serif;
+        }
+
+        .Rrrrr {
+            font: italic 40px serif;
+            fill: red;
+        }
+    </style>
+
+    <text x="20" y="35" class="small">
+        <animate attributeName="x" from="20" to="120"  dur="3s"
+                repeatCount="indefinite" />
+        El </text>
+    <text x="40" y="35" class="heavy">
+        <animate attributeName="x" from="40" to="-120"  dur="3s"
+                repeatCount="indefinite" />IES Playamar</text>
+    <text x="55" y="55" class="small">
+        <animate attributeName="y" from="55" to="120"  dur="3s"
+                repeatCount="indefinite" />es</text>
+    <text x="65" y="55" class="Rrrrr">
+        <animate attributeName="y" from="55" to="00"  dur="3s"
+                repeatCount="indefinite" />Genial!</text>
+    </svg>
+</body>
+</html>
