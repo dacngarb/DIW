@@ -165,19 +165,91 @@
         }
     </style>
 
-    <text x="20" y="35" class="small">
-        <animate attributeName="x" from="20" to="120"  dur="3s"
+    <text x="20" y="35" class="small">El
+        <animateTransform attributeName="transform" type="rotate" from="0 120 40" to="360 120 40" dur="4s"
+            repeatCount="indefinite" />
+    </text>
+    
+    <text x="40" y="35" class="heavy">IES Playamar
+        <animateTransform attributeName="transform" type="rotate" from="0 120 40" to="360 120 40" dur="4s"
+            repeatCount="indefinite" />
+    </text>
+    
+    <text x="55" y="55" class="small">es
+        <animateTransform attributeName="transform" type="rotate" from="0 120 40" to="360 120 40" dur="4s"
+            repeatCount="indefinite" />
+    </text>
+    
+    <text x="65" y="55" class="Rrrrr">Genial!
+        <animateTransform attributeName="transform" type="rotate" from="0 120 40" to="360 120 40" dur="4s"
+            repeatCount="indefinite" />
+    </text>
+    </svg>
+
+    <h2>Ejercicio 7. Modifica el anterior ejemplo para que giren sobre si mismos.</h2>
+    <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+        <style>
+            .small {
+                font: italic 13px sans-serif;
+            }
+    
+            .heavy {
+                font: bold 30px sans-serif;
+            }
+    
+            .Rrrrr {
+                font: italic 40px serif;
+                fill: red;
+            }
+        </style>
+    
+        <text x="20" y="35" class="small">El
+            <animateTransform attributeName="transform" type="rotate" from="0 20 35" to="360 20 35" dur="4s"
                 repeatCount="indefinite" />
-        El </text>
-    <text x="40" y="35" class="heavy">
-        <animate attributeName="x" from="40" to="-120"  dur="3s"
-                repeatCount="indefinite" />IES Playamar</text>
-    <text x="55" y="55" class="small">
-        <animate attributeName="y" from="55" to="120"  dur="3s"
-                repeatCount="indefinite" />es</text>
-    <text x="65" y="55" class="Rrrrr">
-        <animate attributeName="y" from="55" to="00"  dur="3s"
-                repeatCount="indefinite" />Genial!</text>
+        </text>
+    
+        <text x="40" y="35" class="heavy">IES Playamar
+            <animateTransform attributeName="transform" type="rotate" from="0 40 35" to="360 40 35" dur="4s"
+                repeatCount="indefinite" />
+        </text>
+    
+        <text x="55" y="55" class="small">es
+            <animateTransform attributeName="transform" type="rotate" from="0 55 55" to="360 55 55" dur="4s"
+                repeatCount="indefinite" />
+        </text>
+    
+        <text x="65" y="55" class="Rrrrr">Genial!
+            <animateTransform attributeName="transform" type="rotate" from="0 65 55" to="360 65 55" dur="4s"
+                repeatCount="indefinite" />
+        </text>
+    </svg>
+
+    <h2>Ejercicio 8. inserta dos imagenes que se muevan arriba abajo escalen y roten 90o usando con
+    animaciones acumulativas</h2>
+    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+    
+        <!-- Primera imagen -->
+        <image href="emoticon2.png" x="50" y="50" width="80" height="80">
+            <animate attributeName="y" values="50;100;50" dur="3s" repeatCount="indefinite" accumulate="sum" />
+    
+            <animateTransform attributeName="transform" type="scale" values="1;1.5;1" dur="3s" repeatCount="indefinite"
+                additive="sum" />
+    
+            <animateTransform attributeName="transform" type="rotate" from="0 90 90" to="90 90 90" dur="3s"
+                repeatCount="indefinite" additive="sum" />
+        </image>
+    
+        <!-- Segunda imagen -->
+        <image href="emoticon.png" x="220" y="50" width="80" height="80">
+            <animate attributeName="y" values="50;100;50" dur="3s" repeatCount="indefinite" accumulate="sum" />
+    
+            <animateTransform attributeName="transform" type="scale" values="1;1.5;1" dur="3s" repeatCount="indefinite"
+                additive="sum" />
+    
+            <animateTransform attributeName="transform" type="rotate" from="0 260 90" to="90 260 90" dur="10s"
+                repeatCount="indefinite" additive="sum" />
+        </image>
+    
     </svg>
 </body>
 </html>
