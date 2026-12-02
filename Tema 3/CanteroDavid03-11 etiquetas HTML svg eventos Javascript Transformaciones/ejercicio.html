@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>03-11 etiquetas HTML svg eventos Javascript Transformaciones</h1>
+
+    <h2>Ejercicio 1. Crea cada uno de los ejemplos que aparecen en la practica</h2>
+    <h3>Ejemplo 1 href</h3>
+    <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+        <path fill="none" stroke="lightgrey" d="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        <a href="https://es.wikipedia.org/wiki/Wikipedia:Portada">
+            <circle r="5" fill="red">
+                <animateMotion dur="10s" repeatCount="indefinite"
+                    path="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+            </circle>
+        </a>
+    </svg>
+
+    <h3>Ejemplo 2 Begin</h3>
+    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" version="1.1">
+        <rect x="10" y="35" height="15" width="0">
+            <animate attributeType="XML" attributeName="width" id="rectangulo1" to="100" dur="8s" fill="freeze"
+                begin="2s" />
+        </rect>
+    
+        <rect x="35" y="60" height="15" width="0">
+            <animate attributeType="XML" attributeName="width" id="rectangulo2" to="75" dur="6s" fill="freeze"
+                begin="rectangulo1.end" />
+        </rect>
+        <rect x="60" y="85" height="15" width="0">
+            <animate attributeType="XML" attributeName="width" id="rectangulo3" to="50" dur="4s" fill="freeze"
+                begin="rectangulo2.begin" />
+        </rect>
+    </svg>
+
+    <h3>Ejemplo 3 Eventos</h3>
+    <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" version="1.1"
+        xmlns:xlink="http://www.w3.org/1999/xlink">
+        <rect x="10" y="35" height="15" width="0">
+            <animate attributeType="XML" attributeName="width" from="0" to="100" dur="8s" fill="freeze"
+                begin="startButton.click" />
+        </rect>
+        <rect id="startButton" style="cursor:pointer;" x="19.5" y="62.5" rx="5" height="25" width="80" fill="#EFEFEF"
+            stroke="black" stroke-width="1" />
+        <text x="60" y="80" text-anchor="middle" style="pointer-events:none;"> Click me. </text>
+    </svg>
+
+    <h3>Ejemplo 4 Eventos</h3>
+    <svg width="270" height="290">
+        <rect x=10 y=10 width=80 height=60 fill="yellow" stroke="navy" stroke-width="3">
+            <animate id="r1" attributeType="XML" attributeName="x" values="10;170;10" dur="2s" begin="0s;r4.end+2s" />
+        </rect>
+        <rect x=10 y=80 width=80 height=60 fill="red" stroke="navy" stroke-width="3">
+            <animate id="r2" attributeType="XML" attributeName="x" values="10;170;10" dur="2s" begin="r1.end" />
+        </rect>
+        <rect x=10 y=150 width=80 height=60 fill="green" stroke="navy" stroke-width="3">
+            <animate id="r3" attributeType="XML" attributeName="x" values="10;170;10" dur="2s" begin="r2.end" />
+        </rect>
+        <rect x=10 y=220 width=80 height=60 fill="blue" stroke="navy" stroke-width="3">
+            <animate id="r4" attributeType="XML" attributeName="x" values="10;170;10" dur="2s" begin="r3.end" />
+        </rect>
+    </svg>
+    
+    <h3>Ejemplo 5 SVG JS</h3>
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="50" onclick="alert('Circulo negro.')" />
+    </svg>
+    
+    <h3>Ejemplo 6 SVG JS</h3>
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="820" height="600">
+        <script type="text/ecmascript">
+                function changerect(evt) {
+                    var svgobj = evt.target;
+                    svgobj.style.opacity = 0.3;
+                    svgobj.setAttribute("x", 500)
+                    svgobj.setAttribute("y", 500)
+                    svgobj.setAttribute("fill", "red")
+                }
+        </script>
+        <rect x="50" y="50" width="150" height="100" fill="blue" onclick="changerect(evt)" />
+    </svg>
+
+    <h3>Ejemplo 7 SVG JS</h3>
+    <svg width="300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <circle id="c1" cx="80" cy="100" r="40" fill="tomato" />
+        <rect id="r1" x="150" y="60" width="80" height="80" fill="steelblue" />
+        <script type="text/ecmascript">
+            // Esperar a que exista el DOM del SVG
+            window.addEventListener("load", () => {
+                const circle = document.getElementById("c1");
+                const rect = document.getElementById("r1");
+                // Cambiar color al hacer click
+                circle.addEventListener("click", () => {
+                    circle.setAttribute("fill", "gold");
+                });
+                // Mover rectángulo al acercar el mouse
+                rect.addEventListener("mouseover", () => {
+                    rect.setAttribute("x", parseInt(rect.getAttribute("x")) + 10);
+                });
+
+                // Animación sencilla usando propiedades del SVG DOM
+                let grow = true;
+                setInterval(() => {
+                    let r = circle.r.baseVal.value;
+                    if (grow) r++; else r--;
+                    if (r > 50) grow = false;
+                    if (r < 30) grow = true;
+                    circle.r.baseVal.value = r;
+                }, 30);
+            });
+        </script>
+    </svg>
+
+    
+    <h3>Ejemplo 8 translate</h3>
+    
+    <svg viewBox="0 0 100 100" height="300" style="background:grey">
+        <rect id="rect" x="0" y="0" width="50" height="50" fill="indigo" transform="translate(50 50)">
+        </rect>
+    </svg>
+    
+    <p>Valor de <code>X</code>:
+        <input id="x" type="range" min="-25" max="75" value="50">
+    </p>
+    
+    <p>Valor de <code>Y</code>:
+        <input id="y" type="range" min="-25" max="75" value="50">
+    </p>
+    
+    <output id="output"></output>
+    
+    <script>
+        const x = document.getElementById("x");
+        const y = document.getElementById("y");
+        const rect = document.getElementById("rect");
+        const output = document.getElementById("output");
+
+        const update = () => {
+            output.value = `${x.value} ${y.value}`;
+            rect.setAttribute("transform",
+                `translate(${x.value} ${y.value})`);
+        };
+
+        x.addEventListener("input", update);
+        y.addEventListener("input", update);
+    </script>
+
+
+    
+    <h3>Ejemplo 9: rotate</h3>
+    <svg viewBox="0 0 100 100" height="300" style="background:grey">
+        <rect id="rect9" x="0" y="0" width="50" height="50" fill="indigo" transform="rotate(20 50 50)">
+        </rect>
+    </svg>
+    <p>Ángulo de rotación:<input id="a" type="range" min="0" max="360" value="20"> </p>
+    <p>Valor de X:<input id="x9" type="range" min="0" max="100" value="50"></p>
+    <p>Valor de Y:<input id="y9" type="range" min="0" max="100" value="50"></p>    
+    <p>Valores: <output id="output9">20 50 50</output></p>
+    
+    <script>
+        let a = document.getElementById("a");
+        let x9 = document.getElementById("x9");
+        let y9 = document.getElementById("y9");
+
+        const rect9 = document.getElementById("rect9");
+        const output9 = document.getElementById("output9");
+
+        const update9 = () => {
+            output9.value = `${a.value} ${x9.value} ${y9.value}`;
+
+            rect9.setAttribute(
+                "transform",
+                `rotate(${a.value} ${x9.value} ${y9.value})`
+            );
+        };
+
+        a.addEventListener("input", update9);
+        x9.addEventListener("input", update9);
+        y9.addEventListener("input", update9);
+    </script>
+
+    <h3>Ejemplo 10 scale</h3>
+    <svg viewBox="0 0 100 100" height="300" style="background:grey">
+        <rect id="rect2" x="0" y="0" width="50" height="50" fill="indigo" transform="scale(1)">
+    </svg>
+    <p>Escala: <input class="s" type="range" min="0" max="2" step="0.1" value="1"></p>
+    <output id="o2"> </output>
+    <script>
+        const s = document.querySelector(".s");
+        const rect2 = document.getElementById("rect2");;
+        const output2 = document.getElementById("o2");
+        const update2 = () => {
+            output2.value = `${s.value}`;
+            rect2.setAttribute("transform", `scale(${s.value})`);
+        }
+        s.addEventListener("input", () => update2());
+    </script>
+
+    <h2>Ejercicio 2 . Crea un svg con 1 ellipse con los mismos focos que cuando se pulsen en ellas cree una animación que
+    intercambie el rx y el ry</h2>
+    <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="150" rx="120" ry="60" fill="lightblue" stroke="blue" stroke-width="3">
+            <animate attributeName="rx" values="120;60;120" dur="2s" begin="click" fill="freeze" />
+            <animate attributeName="ry" values="60;120;60" dur="2s" begin="click" fill="freeze" />
+        </ellipse>
+    </svg>
+    
+    <h2>Ejercicio 2bis . Crea un svg con 5 ellipses con los mismos focos que cuando se pulsen en ellas crezcan de manera
+    diferente. animate + radios</h2>
+    <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="250" cy="200" rx="50" ry="30" fill="none" stroke="blue" stroke-width="3">
+            <animate attributeName="rx" values="50;70;50" dur="2s" begin="click" />
+            <animate attributeName="ry" values="30;50;30" dur="2s" begin="click" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="60" ry="44.72" fill="none" stroke="red" stroke-width="3">
+            <animate attributeName="rx" values="60;100;60" dur="3s" begin="click" />
+            <animate attributeName="ry" values="44.72;91.65;44.72" dur="3s" begin="click" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="70" ry="57.45" fill="none" stroke="green" stroke-width="3">
+            <animate attributeName="rx" values="70;120;70" dur="2s" begin="click" />
+            <animate attributeName="ry" values="57.45;113.14;57.45" dur="2s" begin="click" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="80" ry="69.28" fill="none" stroke="orange" stroke-width="3">
+            <animate attributeName="rx" values="80;140;80" dur="4s" begin="click" />
+            <animate attributeName="ry" values="69.28;134.16;69.28" dur="4s" begin="click" />
+        </ellipse>
+
+        <ellipse cx="250" cy="200" rx="90" ry="80.62" fill="none" stroke="purple" stroke-width="3">
+            <animate attributeName="rx" values="90;160;90" dur="3s" begin="click" />
+            <animate attributeName="ry" values="80.62;154.92;80.62" dur="3s" begin="click" />
+        </ellipse>
+    </svg>
+
+    <h2>Ejercicio 3. Modifica el anterior svg para que al pasar el ratón encima de cada forma se mueva hacia
+    la izquierda</h2>
+    <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    
+        <ellipse cx="250" cy="200" rx="50" ry="30" fill="none" stroke="blue" stroke-width="3">
+            <animate attributeName="cx" values="250;200;250" dur="2s" begin="mouseover" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="60" ry="44.72" fill="none" stroke="red" stroke-width="3">
+            <animate attributeName="cx" values="250;180;250" dur="3s" begin="mouseover" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="70" ry="57.45" fill="none" stroke="green" stroke-width="3">
+            <animate attributeName="cx" values="250;160;250" dur="2s" begin="mouseover" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="80" ry="69.28" fill="none" stroke="orange" stroke-width="3">
+            <animate attributeName="cx" values="250;140;250" dur="4s" begin="mouseover" />
+        </ellipse>
+    
+        <ellipse cx="250" cy="200" rx="90" ry="80.62" fill="none" stroke="purple" stroke-width="3">
+            <animate attributeName="cx" values="250;120;250" dur="3s" begin="mouseover" />
+        </ellipse>
+    
+    </svg>
+
+    <h2>Ejercicio 4. Modifica el anterior svg para que al hacerle click cada forma rote sobre si misma</h2>
+    <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+
+        <ellipse cx="250" cy="200" rx="50" ry="30" fill="none" stroke="blue" stroke-width="3">
+            <animateTransform attributeName="transform" type="rotate"
+                values="0 250 200;360 250 200" dur="2s" begin="click"/>
+        </ellipse>
+
+        <ellipse cx="250" cy="200" rx="60" ry="44.72" fill="none" stroke="red" stroke-width="3">
+            <animateTransform attributeName="transform" type="rotate"
+                values="0 250 200;360 250 200" dur="3s" begin="click"/>
+        </ellipse>
+
+        <ellipse cx="250" cy="200" rx="70" ry="57.45" fill="none" stroke="green" stroke-width="3">
+            <animateTransform attributeName="transform" type="rotate"
+                values="0 250 200;360 250 200" dur="4s" begin="click"/>
+        </ellipse>
+
+        <ellipse cx="250" cy="200" rx="80" ry="69.28" fill="none" stroke="orange" stroke-width="3">
+            <animateTransform attributeName="transform" type="rotate"
+                values="0 250 200;360 250 200" dur="5s" begin="click"/>
+        </ellipse>
+
+        <ellipse cx="250" cy="200" rx="90" ry="80.62" fill="none" stroke="purple" stroke-width="3">
+            <animateTransform attributeName="transform" type="rotate"
+                values="0 250 200;360 250 200" dur="6s" begin="click"/>
+        </ellipse>
+    </svg>
+
+    <h2>Ejercicio 5. crea 4 círculos que se empiecen a mover en los tiempos 0,2s, 4s, 6s solo se deben estar moviendo cada uno de ellos por lo que debes usar end y begin
+    para borrarlos al final debes usar</h2>
+    <svg width="300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <circle id="c1" cx="80" cy="100" r="40" fill="red" >
+                <animate attributeName="cx" values="250;120;250" dur="3s" begin="0s"/>
+        </circle>
+        <circle id="c2" cx="80" cy="100" r="40" fill="blue" >
+                <animate attributeName="cx" values="250;120;250" dur="3s" begin="2s"/>
+        </circle>
+        <circle id="c3" cx="80" cy="100" r="40" fill="green" >
+                <animate attributeName="cx" values="250;120;250" dur="3s" begin="4s"/>
+        </circle>
+        <circle id="c4" cx="80" cy="100" r="40" fill="yellow" >
+                <animate attributeName="cx" values="250;120;250" dur="3s" begin="6s" attributeName="visibility" to="hidden"/>
+        </circle>
+    </svg>
+
+    <h2>Ejercicio 6. Crea un rectángulo con un javascript asociado a el que cuando se pulse se ponga medio transparente
+    y salte un alert.</h2>
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="820" height="600">
+        <script type="text/ecmascript">
+                function changerect(evt) {
+                    var svgobj = evt.target;
+                    svgobj.style.opacity = 0.3;
+                    svgobj.setAttribute("fill", "red")
+                }
+        </script>
+        <rect x="50" y="50" width="150" height="100" fill="blue" onclick="changerect(evt); alert('Circulo negro.')" />
+    </svg>
+</body>
+</html>
