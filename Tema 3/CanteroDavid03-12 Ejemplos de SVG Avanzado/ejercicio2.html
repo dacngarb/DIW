@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+    <style>
+    .wrapper {
+        width: 10%;
+        
+        
+        line-height: 1;
+    }
+
+    .text2 {
+        fill: url(#rainbow);
+        font-family: "Leckerli One";
+        font-size: 15em;
+    }
+    
+    </style>
+</head>
+<body>
+    <h1>03-12 Ejemplos de SVG Avanzado</h1>
+
+    <h2>1. Haz los ejemplos propuestos de https://www.youtube.com/watch?v=THxEnNNhkWs</h2>
+    
+    <h2>2. Realiz el texto degradado con tu nombre</h2>
+    <div class="wrapper">
+        <svg width="1000" height="200">
+            <defs>
+                <linearGradient id="MyGradient" x1="0" y1="0" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="crimson" />
+                    <stop offset="10%" stop-color="red" />
+                    <stop offset="20%" stop-color="orangered" />
+                    <stop offset="30%" stop-color="orange" />
+                    <stop offset="40%" stop-color="gold" />
+                    <stop offset="50%" stop-color="yellowgreen" />
+                    <stop offset="60%" stop-color="green" />
+                    <stop offset="70%" stop-color="yellowgreen" />
+                    <stop offset="80%" stop-color="gold" />
+                    <stop offset="90%" stop-color="orangered" />
+                    <stop offset="100%" stop-color="crimson" />
+                </linearGradient>
+
+                <pattern id="rainbow" patternUnits="userSpaceOnUse" width="200" height="200" viewBox="0 0 200 200">
+                    <rect width="200" height="200" fill="url(#MyGradient)" />
+                </pattern>
+            </defs>
+            <text x="0" y="97% " class="text2">David</text>
+        </svg>
+    <div>
+    <br>
+   
+</body>
+</html>

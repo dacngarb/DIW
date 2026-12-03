@@ -312,7 +312,7 @@
 
     <h2>Ejercicio 6. Crea un rectángulo con un javascript asociado a el que cuando se pulse se ponga medio transparente
     y salte un alert.</h2>
-    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="820" height="600">
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="820" height="200">
         <script type="text/ecmascript">
                 function changerect(evt) {
                     var svgobj = evt.target;
@@ -322,5 +322,47 @@
         </script>
         <rect x="50" y="50" width="150" height="100" fill="blue" onclick="changerect(evt); alert('Circulo negro.')" />
     </svg>
+    
+    <h2>Ejercicio 7. Crea dos rectangulos verdes y morados y un texto en enmedio que al pulsar sobre el se
+    mueva girando sobre el mismo</h2>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">
+        <rect x="10" y="0" width="280" height="75" fill="purple" />
+        <rect x="10" y="75" width="280" height="75" fill="green" />
+        <text x="150" y="75" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="bold" fill="cyan"
+            style="cursor:pointer">
+            Málaga!
+            <animateTransform attributeName="transform" type="rotate" from="0 150 75" to="360 150 75" dur="2s" begin="click"
+                fill="freeze" />
+        </text>
+    </svg>
+
+    <h2>Ejercicio 8. Usa https://yqnn.github.io/svg-path-editor/ para generar una ruta chula y modifica el ejemplo de
+    la pelota para que la siga Se debe iniciar al hacer click y parar al hacer doble clik. Ejemplo de path
+    M -3 -7 C -2 -9 3 -11 6 -6 C 9 0 6 4 -8 -2 C -20 -11 -4.6667 -13.3333 -2 -16 C 9 -21 11 -13 17 1</h2>
+    <svg id="svgPelota" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" width="400" height="200">
+        <path fill="none" stroke="lightgrey" d="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        <circle r="5" fill="red" style="cursor:pointer">
+            <animateMotion id="movimiento" dur="10s" repeatCount="indefinite" begin="indefinite"
+                path="M20,50 C20,-50 180,150 180,50 C180-50 20,150 20,50 z" />
+        </circle>
+    </svg>
+    
+    <p>Haz clic para iniciar y doble clic para parar.</p>
+    
+    <script>
+        const pelota = document.querySelector("#svgPelota circle");
+        const movimiento = document.getElementById("movimiento");
+
+        // Al hacer clic, empieza el movimiento
+        pelota.addEventListener("click", () => {
+            movimiento.beginElement();
+        });
+
+        // Al hacer doble clic, se detiene
+        pelota.addEventListener("dblclick", () => {
+            movimiento.endElement();
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+
+    <style>
+        body {
+            box-sizing: border-box;
+            min-height: 100vh;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+        }
+
+        h1 {
+            color: white;
+            position: absolute;
+            font-family: 'Courier New', Courier, monospace;
+            color: #f1afd0;
+        }
+
+        img {
+            width: 100vw;
+            height: 100vh;
+            max-height: 100%;
+            clip-path: url(#clipping);
+        }
+
+        #target {
+            transition: x 0.2s ease, y 0.2s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>David Cantero García - Mueve el ratón</h1>
+
+    <h2>6. Rectángulo interactivo</h2>
+
+    <img src="dino.jpg" alt="Paisaje">
+
+    <svg width="0" height="0">
+        <clipPath id="clipping">
+            <rect id="target" x="0" y="0" width="250" height="150"/>
+        </clipPath>
+    </svg>
+
+    <script>
+        const target = document.getElementById("target");
+
+        document.addEventListener("pointermove", function(event) {
+            target.setAttribute("x", event.clientX - 125);
+            target.setAttribute("y", event.clientY - 75);
+        });
+    </script>
+</body>
+</html>

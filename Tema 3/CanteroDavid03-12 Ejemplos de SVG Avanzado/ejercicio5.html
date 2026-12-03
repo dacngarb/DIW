@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+
+    <style>
+    @font-face {
+        font-family: Biko;
+        src: url(videoplayback.mp4);
+    }
+
+    body {
+        background: white;
+        margin: 4rem;
+    }
+
+    main {
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        max-width: 1200px;
+    }
+
+    main video {
+        width: 100%;
+    }
+
+    svg {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+    }
+
+    svg text {
+        font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 14px;
+        text-anchor: middle;
+        dominant-baseline: middle;
+    }
+
+    svg rect {
+        fill: white;
+    }
+
+    svg > rect {
+        -webkit-mask: url(#mask);
+        mask: url(#mask);
+    }
+    </style>
+</head>
+
+<body>
+    <h2>5. Modifica este cambiado el tipo de letra, marino por tu nombre y el video reproducido</h2>
+    <main>
+        <video autoplay playsinline muted loop preload="auto">
+            <source src="videoplayback.mp4" type="video/mp4" />
+        </video>
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="10 0 250 100"
+             preserveAspectRatio="xMidYMid slice">
+
+            <defs>
+                <mask id="mask" x="0" y="0" width="100%" height="100%">
+                    <rect x="0" y="0" width="100%" height="100%" />
+                    <text x="50%" y="50%">David Cantero García</text>
+                </mask>
+            </defs>
+
+            <rect x="0" y="0" width="100%" height="100%" />
+
+        </svg>
+    </main>
+</body>
+</html>
